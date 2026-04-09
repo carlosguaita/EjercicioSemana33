@@ -13,6 +13,7 @@ int main (int argc, char *argv[]) {
 
     int contE=0;
     int selE=0;
+    float prom[5][3] = {0};
 
     do{
         printf("Seleccione una opcion:\n");
@@ -42,19 +43,38 @@ int main (int argc, char *argv[]) {
                 printf("%d.%s",i,nombres[i]);
             }
             scanf("%d",&selE);
+            printf("Ingrese las calificaciones del estudiante %s",nombres[selE]);
 
-            printf("Ingrese las calificaciones");
-            printf("%s\n",asignaturas[0]);
-            printf("Nota 1: ");
-            scanf("%f",&cal[selE][0][0]);
-            printf("Nota 2: ");
-            scanf("%f",&cal[selE][0][1]);
-            printf("Nota 3: ");
-            scanf("%f",&cal[selE][0][2]);
+            for (int i = 0; i < 3; i++)
+            {
+                
+                printf("%s\n",asignaturas[i]);
+                for (int j = 0; j < 3; j++)
+                {
+                    printf("Nota %d: ",j+1);
+                    scanf("%f",&cal[selE][i][j]);
+                    prom[selE][i]+=cal[selE][i][j];
+                }
+                prom[selE][i]/=3;
+            }
             
-
-           
             break;
+        case 3:
+                float auxProm=0;
+                printf("Promedios por alumno:\n");
+                printf("%s\t\t%s\t\t%s\t\tPromedio\t\tNombre\n",asignaturas[0],
+                                                              asignaturas[1],
+                                                              asignaturas[2]);
+                for (int i = 0; i < contE; i++)
+                {
+                    auxProm = (prom[i][0] + prom[i][1] + prom[i][2])/3;
+                    printf("%.2f\t\t%.2f\t\t%.2f\t\t%.2f\t\t%s",prom[i][0],
+                                                                prom[i][1],
+                                                                prom[i][2],
+                                                                auxProm,
+                                                                nombres[i]);
+                }
+                break;
         
         default:
             break;
